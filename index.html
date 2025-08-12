@@ -1,0 +1,98 @@
+const htmlContent = `<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instagram Video Downloader</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-content">
+                <div class="logo">
+                    <span class="logo-icon">📱</span>
+                    <h1>Instagram Downloader</h1>
+                </div>
+                <p class="subtitle">Reels ve Post videolarını yüksek kalitede indirin</p>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Input Section -->
+            <section class="input-section">
+                <div class="input-container">
+                    <input type="url" id="urlInput" placeholder="Instagram URL'sini buraya yapıştırın..." />
+                    <button id="analyzeBtn" class="btn btn-primary">
+                        <span class="btn-icon">🔍</span>
+                        Analiz Et
+                    </button>
+                </div>
+                <div class="supported-formats">
+                    <span>Desteklenen:</span>
+                    <span class="format-tag">Reels</span>
+                    <span class="format-tag">Post Videos</span>
+                    <span class="format-tag">IGTV</span>
+                </div>
+            </section>
+
+            <!-- Loading -->
+            <div id="loading" class="loading-container" style="display: none;">
+                <div class="spinner"></div>
+                <p>Video analiz ediliyor...</p>
+            </div>
+
+            <!-- Results -->
+            <section id="results" class="results-section" style="display: none;">
+                <div class="video-info">
+                    <div class="video-header">
+                        <img id="videoThumbnail" class="video-thumbnail" alt="Video thumbnail" />
+                        <div class="video-details">
+                            <h3 id="videoTitle">Video Başlığı</h3>
+                            <p id="videoAuthor" class="video-author"></p>
+                            <div class="video-stats">
+                                <span id="videoCount" class="stat">0 video bulundu</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="download-section">
+                    <h4>İndirme Seçenekleri</h4>
+                    <div id="downloadOptions" class="download-grid">
+                        <!-- Dynamic content -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Download Progress -->
+            <div id="downloadProgress" class="progress-container" style="display: none;">
+                <div class="progress-info">
+                    <h4>İndiriliyor...</h4>
+                    <p id="downloadStatus">Hazırlanıyor...</p>
+                </div>
+                <div class="progress-bar">
+                    <div id="progressFill" class="progress-fill"></div>
+                </div>
+                <div id="progressPercent" class="progress-percent">0%</div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="app-footer">
+            <p>Instagram Video Downloader v1.0 - Electron App</p>
+        </footer>
+    </div>
+
+    <script src="renderer.js"></script>
+</body>
+</html>`;
+
+// Dosyaları kaydet
+fs.writeFileSync('index.html', htmlContent);
+
+console.log('Instagram Video Downloader - Electron App oluşturuldu!');
+console.log('Kurulum için: npm install');
+console.log('Çalıştırmak için: npm start');

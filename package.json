@@ -1,0 +1,61 @@
+{
+  "name": "instareel",
+  "version": "1.0.0",
+  "description": "Instagram Reels ve Post Video İndirici",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --dev",
+    "build": "electron-builder",
+    "build-win": "electron-builder --win",
+    "build-mac": "electron-builder --mac",
+    "build-linux": "electron-builder --linux"
+  },
+  "author": "PEDUK Industries",
+  "license": "MIT",
+  "devDependencies": {
+    "axios": "^1.11.0",
+    "cheerio": "^1.1.2",
+    "electron": "^32.0.0",
+    "electron-builder": "^24.6.4"
+  },
+  "dependencies": {
+    "electron-store": "^8.1.0",
+    "node-fetch": "^2.7.0",
+    "yt-dlp-exec": "^1.0.2"
+  },
+  "build": {
+    "appId": "com.instagram.downloader",
+    "productName": "InstaReel",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "renderer.js",
+      "index.html",
+      "style.css",
+      "preload.js",
+      "!node_modules/undici"
+    ],
+    "externals": [
+      "undici"
+    ],
+    "asarUnpack": [
+      "node_modules/node-fetch/**/*"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "icon.ico"
+    },
+    "mac": {
+      "target": "dmg",
+      "icon": "icon.icns"
+    },
+    "linux": {
+      "target": "AppImage",
+      "icon": "icon.png"
+    }
+  },
+  "keywords": []
+}

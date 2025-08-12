@@ -1,0 +1,8 @@
+rmdir /s dist
+rmdir /s node_modules
+del package-lock.json
+-----------------------
+npm install
+npm start
+-----------------------
+npm run build-win
